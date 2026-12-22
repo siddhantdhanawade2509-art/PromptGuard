@@ -1,0 +1,14 @@
+{
+  "manifest_version": 3,
+  "name": "PromptGuard: Double Enter to Send",
+  "version": "1.0.1",
+  "description": "First Enter adds a new line. Press Enter again within 2 seconds to send.",
+  "content_scripts": [
+    {
+      "matches": ["https://chatgpt.com/*", "https://chat.openai.com/*"],
+      "js": ["src/adapters/chatgpt.js", "src/core/notice.js", "src/core/guard.js", "src/content.js"],
+      "css": ["src/core/notice.css"],
+      "run_at": "document_start"
+    }
+  ]
+}
